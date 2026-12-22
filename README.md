@@ -35,4 +35,8 @@ If the domain is different, replace `https://waxsmashburgers.com` in the HTML fi
 - Submit `sitemap.xml` in Google Search Console.
 - Use the home page as the website link in the Google Business Profile and the Instagram bio. Add `?utm_source=instagram` to the Instagram one so the Sheet shows where catering leads come from.
 
-Events sent to `dataLayer`: `directions`, `quote_start`, `quote_saved`, `quote_text_offered`, `quote_text`, `call`, `contact_sent`. Add a Google Tag Manager or Analytics snippet to record them.
+## Analytics
+
+Every page loads Google Tag Manager container `GTM-WM4TPJ79`, which sends Google Analytics (`G-99YTMC20S6`). Manage tags in Tag Manager, not in the HTML, and publish the container after changes.
+
+The site also pushes these events to `dataLayer`: `directions`, `quote_start`, `quote_saved`, `quote_text_offered`, `quote_text`, `call`, `contact_sent`. To record one in Analytics, add a Custom Event trigger with that name in Tag Manager and attach it to a GA4 Event tag.
