@@ -16,15 +16,12 @@ If the Sheet can't be reached, the visitor gets a pre-written text to send.
 
 ## 2. Put it online (Vercel)
 
-The site is hosted on Vercel (project `waxsmashburgers`) from the GitHub repo `waxsmashburger/waxsmashburgers`. `vercel.json` tells Vercel there is no build step and to serve the `website/` folder.
+The site is hosted on Vercel (project `waxsmashburgers` in the WAX Vercel account) from the GitHub repo `waxsmashburger/waxsmashburgers`. `vercel.json` tells Vercel there is no build step and to serve the `website/` folder.
 
-Deploys run from GitHub Actions (`.github/workflows/deploy.yml`):
+Vercel's GitHub connection deploys the site:
 
 - Every push to `main` deploys to production at https://waxsmashburgers.com.
-- Every pull request gets a preview deploy, and its link is posted on the pull request.
-- To redeploy without a change, open the repo's Actions tab > Deploy to Vercel > Run workflow.
-
-The workflow needs three repository secrets: `VERCEL_TOKEN` (create one at vercel.com/account/tokens), `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` (both in `.vercel/project.json` after `vercel link`). If deploys start failing with an authentication error, the token has probably expired: make a new one and run `gh secret set VERCEL_TOKEN -R waxsmashburger/waxsmashburgers`.
+- Every pull request gets a preview deploy, and Vercel posts its link on the pull request.
 
 DNS is on Cloudflare: two A records for `@` and a CNAME for `www`, all set to "DNS only". `www` redirects to the bare domain.
 
