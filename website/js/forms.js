@@ -23,13 +23,14 @@ function start(root){
   if(quick)quick.addEventListener('submit',function(e){
     e.preventDefault();
     ['event','date','guests'].forEach(function(n){form.elements[n].value=quick.elements[n].value});
-    var next=['event','date','guests','zip'].filter(function(n){return !form.elements[n].value})[0]||'name';
+    var next=['event','date','guests','city'].filter(function(n){return !form.elements[n].value})[0]||'name';
     box.scrollIntoView();form.elements[next].focus({preventScroll:true});
   });
-  var msgs={event:'Pick the kind of event.',date:'Pick a date from today on.',guests:'Enter a guest count of 1 or more.',zip:'Enter a 5-digit ZIP.',name:'Enter your name.',phone:'Enter a 10-digit phone number.'};
+  var msgs={event:'Pick the kind of event.',date:'Pick a date from today on.',guests:'Enter a guest count of 1 or more.',city:'Enter the city.',name:'Enter your name.',phone:'Enter a 10-digit phone number.',email:'Enter an email like name@example.com.'};
   function bad(n){
     var f=form.elements[n],v=f.value.trim();
     if(n==='phone')return v.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'').length!==10;
+    if(n==='email')return !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
     return !v||!f.checkValidity();
   }
   function mark(n){
@@ -38,9 +39,9 @@ function start(root){
   }
   Object.keys(msgs).forEach(function(n){form.elements[n].addEventListener('input',function(){if(this.getAttribute('aria-invalid')==='true')mark(n)})});
   var button=el(form,'button[type=submit]'),label=button.textContent,id=newId();
-  function show(saved,text,phone){
+  function show(saved,text,phone,email){
     el(done,'h3').textContent=saved?"We've got it":'One more tap';
-    el(done,'[data-body]').textContent=saved?"We'll text your quote to "+phone+'.':'Text this to WAX at (909) 349-5175 to finish. Your quote comes back in the same thread.';
+    el(done,'[data-body]').textContent=saved?"We'll text your quote to "+phone+' or email it to '+email+'.':'Text this to WAX at (909) 349-5175 to finish. Your quote comes back in the same thread.';
     el(done,'.msg').textContent=text;
     var sms=el(done,'[data-sms]');sms.href='sms:'+PHONE+'?&body='+encodeURIComponent(text);sms.hidden=saved;
     el(done,'[data-edit]').hidden=saved;
@@ -52,7 +53,7 @@ function start(root){
     var wrong=Object.keys(msgs).filter(mark);
     if(wrong.length){form.elements[wrong[0]].focus();return}
     var v=function(n){return form.elements[n].value.trim()},p=v('date').split('-');
-    var text='Catering request for WAX\nEvent: '+v('event')+'\nDate: '+(+p[1])+'/'+(+p[2])+'/'+p[0]+'\nGuests: '+v('guests')+'\nZIP: '+v('zip')+'\nName: '+v('name')+'\nPhone: '+v('phone')+(v('notes')?'\nNotes: '+v('notes'):'');
+    var text='Catering request for WAX\nEvent: '+v('event')+'\nDate: '+(+p[1])+'/'+(+p[2])+'/'+p[0]+'\nGuests: '+v('guests')+'\nCity: '+v('city')+'\nName: '+v('name')+'\nPhone: '+v('phone')+'\nEmail: '+v('email')+(v('notes')?'\nNotes: '+v('notes'):'');
     var url='/api/contact/';
     var data={form:'quote',id:id,page:location.pathname,source:SRC.source,campaign:SRC.campaign,website:v('website')};
     Object.keys(msgs).concat('notes').forEach(function(n){data[n]=v(n)});
@@ -60,7 +61,7 @@ function start(root){
     button.disabled=true;button.textContent='Sending...';
     fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:stop.signal}).then(function(r){return r.json()}).then(function(r){
       if(!r.ok)throw new Error(r.error||'not saved');
-      track('quote_saved');show(true,text,v('phone'));
+      track('quote_saved');show(true,text,v('phone'),v('email'));
     }).catch(function(){track('quote_text_offered');show(false,text)}).then(function(){clearTimeout(timer);button.disabled=false;button.textContent=label});
   });
   el(done,'[data-sms]').addEventListener('click',function(){track('quote_text')});

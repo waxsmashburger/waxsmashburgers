@@ -10,7 +10,7 @@
 
 const LIMITS = {
   name: 100, email: 200, phone: 40, topic: 100, message: 5000,
-  event: 100, date: 20, guests: 10, zip: 10, notes: 3000,
+  event: 100, date: 20, guests: 10, city: 80, notes: 3000,
   page: 200, source: 200, campaign: 200,
 };
 
@@ -54,10 +54,10 @@ function buildEmail(d) {
 
   const [y, m, day] = d.date.split('-');
   const date = y && m && day ? `${+m}/${+day}/${y}` : d.date;
-  const fields = rows([['Event', d.event], ['Date', date], ['Guests', d.guests], ['ZIP', d.zip], ['Name', d.name], ['Phone', d.phone]]);
+  const fields = rows([['Event', d.event], ['Date', date], ['Guests', d.guests], ['City', d.city], ['Name', d.name], ['Phone', d.phone], ['Email', d.email]]);
   return {
     subject: `[waxsmashburgers.com] Catering quote: ${oneLine(d.event)}, ${date}, ${d.guests} guests`,
-    replyTo: null,
+    replyTo: d.email,
     fields, message: d.notes, footer: rows(footer),
   };
 }
@@ -95,9 +95,9 @@ export default async function handler(req, res) {
 
   const missing = d.form === 'contact'
     ? ['name', 'email', 'topic', 'message'].filter((k) => !d[k])
-    : ['event', 'date', 'guests', 'zip', 'name', 'phone'].filter((k) => !d[k]);
+    : ['event', 'date', 'guests', 'city', 'name', 'phone', 'email'].filter((k) => !d[k]);
   if (missing.length) return res.status(400).json({ ok: false, error: `Missing: ${missing.join(', ')}` });
-  if (d.form === 'contact' && !isEmail(d.email)) return res.status(400).json({ ok: false, error: 'Check the email address.' });
+  if (!isEmail(d.email)) return res.status(400).json({ ok: false, error: 'Check the email address.' });
 
   const { RESEND_API_KEY, CONTACT_TO, CONTACT_FROM } = process.env;
   if (!RESEND_API_KEY || !CONTACT_TO) {
