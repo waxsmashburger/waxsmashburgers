@@ -37,7 +37,7 @@ function start(root){
   }
   function mark(n){
     var b=bad(n),f=form.elements[n];
-    f.setAttribute('aria-invalid',b);document.getElementById(f.getAttribute('aria-describedby')).textContent=b?msgs[n]:'';return b;
+    f.setAttribute('aria-invalid',b);document.getElementById(f.getAttribute('aria-describedby').split(' ')[0]).textContent=b?msgs[n]:'';return b;
   }
   Object.keys(msgs).forEach(function(n){form.elements[n].addEventListener('input',function(){if(this.getAttribute('aria-invalid')==='true')mark(n)})});
   var button=el(form,'button[type=submit]'),label=button.textContent,id=newId();
