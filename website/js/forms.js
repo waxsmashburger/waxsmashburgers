@@ -96,11 +96,10 @@ window.WaxContact=function(root){
     f.setAttribute('aria-invalid',bad);document.getElementById(f.getAttribute('aria-describedby')).textContent=bad?msgs[n]:'';return bad;
   }
   Object.keys(msgs).forEach(function(n){form.elements[n].addEventListener('input',function(){if(this.getAttribute('aria-invalid')==='true')mark(n)})});
-  form.elements.topic.addEventListener('change',function(){box.querySelector('[data-hint]').hidden=this.value!=='Catering'});
   function show(saved,text){
-    done.querySelector('h3').textContent=saved?'Message sent':'One more tap';
-    done.querySelector('[data-body]').textContent=saved?"We'll reply to "+v('email')+'.':'Text this to WAX at (909) 349-5175 to finish.';
-    done.querySelector('.msg').textContent=text;
+    done.querySelector('h3').textContent=saved?'Thanks, '+v('name').split(/\s+/)[0]+'!':'One more tap';
+    done.querySelector('[data-body]').textContent=saved?'We will respond to '+(v('phone')?v('phone')+' or ':'')+v('email')+' within 24 hours.':'Text this to WAX at (909) 349-5175 to finish.';
+    done.querySelector('.msg').textContent=text;done.querySelector('.msg').hidden=saved;
     var sms=done.querySelector('[data-sms]');sms.href='sms:+19093495175?&body='+encodeURIComponent(text);sms.hidden=saved;
     done.querySelector('[data-edit]').hidden=saved;
     form.hidden=true;done.hidden=false;done.querySelector('h3').focus();
