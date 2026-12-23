@@ -39,10 +39,13 @@ function start(root){
   }
   Object.keys(msgs).forEach(function(n){form.elements[n].addEventListener('input',function(){if(this.getAttribute('aria-invalid')==='true')mark(n)})});
   var button=el(form,'button[type=submit]'),label=button.textContent,id=newId();
+  function v(n){return form.elements[n].value.trim()}
+  var when='';
   function show(saved,text,phone,email){
-    el(done,'h3').textContent=saved?"We've got it":'One more tap';
-    el(done,'[data-body]').textContent=saved?"We'll text your quote to "+phone+' or email it to '+email+'.':'Text this to WAX at (909) 349-5175 to finish. Your quote comes back in the same thread.';
-    el(done,'.msg').textContent=text;
+    var first=v('name').split(/\s+/)[0];
+    el(done,'h3').textContent=saved?'Thanks, '+first+'!':'One more tap';
+    el(done,'[data-body]').textContent=saved?'We received your catering request for '+when+'. We\'ll reach out at '+phone+' or '+email+' with your quote.':'Text this to WAX at (909) 349-5175 to finish. Your quote comes back in the same thread.';
+    el(done,'.msg').textContent=text;el(done,'.msg').hidden=saved;
     var sms=el(done,'[data-sms]');sms.href='sms:'+PHONE+'?&body='+encodeURIComponent(text);sms.hidden=saved;
     el(done,'[data-edit]').hidden=saved;
     form.hidden=true;done.hidden=false;el(done,'h3').focus();
@@ -52,7 +55,7 @@ function start(root){
     e.preventDefault();
     var wrong=Object.keys(msgs).filter(mark);
     if(wrong.length){form.elements[wrong[0]].focus();return}
-    var v=function(n){return form.elements[n].value.trim()},p=v('date').split('-');
+    var p=v('date').split('-');when=(+p[1])+'/'+(+p[2])+'/'+p[0];
     var text='Catering request for WAX\nEvent: '+v('event')+'\nDate: '+(+p[1])+'/'+(+p[2])+'/'+p[0]+'\nGuests: '+v('guests')+'\nCity: '+v('city')+'\nName: '+v('name')+'\nPhone: '+v('phone')+'\nEmail: '+v('email')+(v('notes')?'\nNotes: '+v('notes'):'');
     var url='/api/contact/';
     var data={form:'quote',id:id,page:location.pathname,source:SRC.source,campaign:SRC.campaign,website:v('website')};
