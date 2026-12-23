@@ -44,7 +44,7 @@
 .acts{display:flex;flex-wrap:wrap;gap:var(--space-3)}
 .proof{display:grid;grid-template-columns:auto 1fr 1fr;gap:var(--space-6);align-items:center;padding-top:calc(var(--space-7) + 8px);padding-bottom:var(--space-6)}
 .proof strong{display:block;font-family:var(--font-display);font-weight:400;font-size:26px;line-height:1.15;color:var(--maroon)}
-.proof blockquote{font-size:20px;line-height:28px;font-weight:600}.proof cite{display:block;font-style:normal;font-weight:400;font-size:15px;color:var(--ink-soft)}
+.proof blockquote{font-size:20px;line-height:28px;font-weight:600}.proof a{color:inherit}.proof p a{text-decoration:none}.proof cite a{text-decoration:underline;text-underline-offset:2px}.proof cite{display:block;font-style:normal;font-weight:400;font-size:15px;color:var(--ink-soft)}
 .stand{display:grid;grid-template-columns:1.45fr 1fr;gap:var(--space-4) var(--space-6);align-items:start}
 .stand .big{height:480px}.stand .side{display:grid;gap:var(--space-4)}
 .stand dl{display:grid;gap:var(--space-3)}.stand dt{font-weight:800}

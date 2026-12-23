@@ -21,6 +21,16 @@ The catering quote form and the contact form both post to `api/contact.js`, a Ve
 
 Until `RESEND_API_KEY` and `CONTACT_TO` are set, or if sending fails, the visitor sees an error asking them to try again or call (909) 349-5175. Their entries stay in the form.
 
+## Google reviews
+
+The reviews strip on the home page and the catering page loads WAX's Google rating, review count and two recent reviews from `/api/reviews/` (`api/reviews.js`, Google Places API). Only 4 and 5 star reviews with text are shown, and Google returns at most 5. Vercel caches the answer for 6 hours.
+
+1. In Google Cloud Console, create a project, enable **Places API (New)** and create an API key. Restrict the key to that API.
+2. In Vercel > Project > Settings > Environment Variables, add `GOOGLE_PLACES_API_KEY`. `GOOGLE_PLACE_ID` is optional; without it the place is found by name and address.
+3. Redeploy.
+
+Until the key is set, or if Google fails, the strip shows the rating and quotes written in the HTML.
+
 ## 2. Put it online (Vercel)
 
 The site is hosted on Vercel (project `waxsmashburgers` in the WAX Vercel account) from the GitHub repo `waxsmashburger/waxsmashburgers`. `vercel.json` tells Vercel there is no build step and to serve the `website/` folder.
