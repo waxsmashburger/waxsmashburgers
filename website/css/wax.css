@@ -41,7 +41,6 @@
 .quick{display:grid;grid-template-columns:1.25fr 1fr .8fr;gap:var(--space-3);align-items:end}.quick .btn{grid-column:1/-1}
 .quote{padding:var(--space-5)}.quote form{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3) var(--space-3)}.quote .full{grid-column:1/-1}
 .trap{position:absolute;left:-9999px}.quote form{position:relative}.quote .done{display:grid;gap:var(--space-3)}.quote [hidden]{display:none}
-.quote .msg{background:var(--paper-shade);border-radius:var(--radius-sm);padding:var(--space-3);white-space:pre-line}
 .acts{display:flex;flex-wrap:wrap;gap:var(--space-3)}
 .proof{display:grid;grid-template-columns:auto 1fr 1fr;gap:var(--space-6);align-items:center;padding-top:calc(var(--space-7) + 8px);padding-bottom:var(--space-6)}
 .proof strong{display:block;font-family:var(--font-display);font-weight:400;font-size:26px;line-height:1.15;color:var(--maroon)}

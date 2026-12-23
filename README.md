@@ -6,7 +6,7 @@ After changing anything in `website/css` or `website/js`, run `python3 scripts/v
 
 ## 1. Set up form emails
 
-The catering quote form and the contact form both post to `api/contact.js`, a Vercel function that emails WAX through [Resend](https://resend.com). Contact emails use the customer's address as reply-to, so replying goes straight to them. Quote requests include the customer's phone number to text back.
+The catering quote form and the contact form both post to `api/contact.js`, a Vercel function that emails WAX through [Resend](https://resend.com). Contact emails use the customer's address as reply-to, so replying goes straight to them. Quote requests do the same, and also include the customer's phone number.
 
 1. Create a Resend account and add the domain `waxsmashburgers.com` (Domains > Add domain).
 2. Add the DNS records Resend shows in Cloudflare, with proxy status off. Wait until Resend shows the domain as verified.
@@ -17,7 +17,7 @@ The catering quote form and the contact form both post to `api/contact.js`, a Ve
    - `CONTACT_FROM`: for example `WAX website <hello@waxsmashburgers.com>`
 5. Redeploy (Deployments > ... > Redeploy) so the function picks them up.
 
-Until `RESEND_API_KEY` and `CONTACT_TO` are set, or if sending fails, the visitor gets a pre-written text message to send to (909) 349-5175 instead, so no request is lost.
+Until `RESEND_API_KEY` and `CONTACT_TO` are set, or if sending fails, the visitor sees an error asking them to try again or call (909) 349-5175. Their entries stay in the form.
 
 ## 2. Put it online (Vercel)
 
@@ -44,4 +44,4 @@ If the domain is different, replace `https://waxsmashburgers.com` in the HTML fi
 
 Every page loads Google Tag Manager container `GTM-WM4TPJ79`, which sends Google Analytics (`G-99YTMC20S6`). Manage tags in Tag Manager, not in the HTML, and publish the container after changes.
 
-The site also pushes these events to `dataLayer`: `directions`, `quote_start`, `quote_saved`, `quote_text_offered`, `quote_text`, `call`, `contact_sent`. To record one in Analytics, add a Custom Event trigger with that name in Tag Manager and attach it to a GA4 Event tag.
+The site also pushes these events to `dataLayer`: `directions`, `quote_start`, `quote_saved`, `quote_failed`, `call`, `contact_sent`, `contact_failed`. To record one in Analytics, add a Custom Event trigger with that name in Tag Manager and attach it to a GA4 Event tag.

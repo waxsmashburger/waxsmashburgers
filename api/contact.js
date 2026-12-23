@@ -5,8 +5,8 @@
 //   CONTACT_TO      inbox that receives the emails (comma-separate several)
 //   CONTACT_FROM    sender on a domain verified in Resend, e.g. "WAX website <hello@waxsmashburgers.com>"
 //
-// Until RESEND_API_KEY and CONTACT_TO are set it answers 503, and the page offers the visitor
-// a pre-written text message instead, so no request is lost.
+// Until RESEND_API_KEY and CONTACT_TO are set it answers 503, and the page asks the visitor
+// to try again or call.
 
 const LIMITS = {
   name: 100, email: 200, phone: 40, topic: 100, message: 5000,
