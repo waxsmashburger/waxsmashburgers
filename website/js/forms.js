@@ -53,7 +53,7 @@ function start(root){
     if(wrong.length){form.elements[wrong[0]].focus();return}
     var v=function(n){return form.elements[n].value.trim()},p=v('date').split('-');
     var text='Catering request for WAX\nEvent: '+v('event')+'\nDate: '+(+p[1])+'/'+(+p[2])+'/'+p[0]+'\nGuests: '+v('guests')+'\nZIP: '+v('zip')+'\nName: '+v('name')+'\nPhone: '+v('phone')+(v('notes')?'\nNotes: '+v('notes'):'');
-    var url='/api/contact';
+    var url='/api/contact/';
     var data={form:'quote',id:id,page:location.pathname,source:SRC.source,campaign:SRC.campaign,website:v('website')};
     Object.keys(msgs).concat('notes').forEach(function(n){data[n]=v(n)});
     var stop=new AbortController(),timer=setTimeout(function(){stop.abort()},15000);
@@ -105,7 +105,7 @@ window.WaxContact=function(root){
     e.preventDefault();
     var wrong=Object.keys(msgs).filter(mark);if(wrong.length){form.elements[wrong[0]].focus();return}
     var text='Message for WAX\nTopic: '+v('topic')+'\n'+v('message')+'\n\n'+v('name')+'\n'+v('email')+(v('phone')?'\n'+v('phone'):'');
-    var url='/api/contact';
+    var url='/api/contact/';
     var src={};try{src=JSON.parse(sessionStorage.getItem('wax-src'))||{}}catch(x){}
     var data={form:'contact',id:id,page:location.pathname,source:src.source,campaign:src.campaign};
     ['name','email','phone','topic','message','website'].forEach(function(n){data[n]=v(n)});
