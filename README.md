@@ -1,18 +1,21 @@
 # WAX Smash Burgers website
 
-`website/` is plain HTML, CSS and JavaScript. There is no build step.
+`website/` is plain HTML, CSS and JavaScript. There is no build step. `api/contact.js` is the only server code.
 
-## 1. Connect the Google Sheet
+## 1. Set up form emails
 
-1. Create a Google Sheet on the account that should own the leads.
-2. Open Extensions > Apps Script, replace what is there with `google-sheet/Code.gs`, and save.
-3. Choose Deploy > New deployment > Web app. Set "Execute as" to yourself and "Who has access" to Anyone.
-4. Approve the permissions and copy the web app URL. It ends in `/exec`.
-5. Paste it into `website/js/config.js`.
+The catering quote form and the contact form both post to `api/contact.js`, a Vercel function that emails WAX through [Resend](https://resend.com). Contact emails use the customer's address as reply-to, so replying goes straight to them. Quote requests include the customer's phone number to text back.
 
-Catering requests go to a "Quote requests" tab and contact messages to a "Messages" tab. Each one also emails the account owner, and replying to a contact email goes to the customer. If you edit the script later, use Deploy > Manage deployments > Edit > New version, so the URL stays the same.
+1. Create a Resend account and add the domain `waxsmashburgers.com` (Domains > Add domain).
+2. Add the DNS records Resend shows in Cloudflare, with proxy status off. Wait until Resend shows the domain as verified.
+3. Create an API key (API Keys > Create, "Sending access").
+4. In Vercel, open the project's Settings > Environment Variables and add, for Production and Preview:
+   - `RESEND_API_KEY`: the key from step 3
+   - `CONTACT_TO`: the inbox that should receive requests (comma-separate several)
+   - `CONTACT_FROM`: for example `WAX website <hello@waxsmashburgers.com>`
+5. Redeploy (Deployments > ... > Redeploy) so the function picks them up.
 
-If the Sheet can't be reached, the visitor gets a pre-written text to send.
+Until `RESEND_API_KEY` and `CONTACT_TO` are set, or if sending fails, the visitor gets a pre-written text message to send to (909) 349-5175 instead, so no request is lost.
 
 ## 2. Put it online (Vercel)
 
@@ -29,11 +32,11 @@ If the domain is different, replace `https://waxsmashburgers.com` in the HTML fi
 
 ## 3. Before you announce it
 
-- Send one test quote and one contact message from a phone. Check the rows, the emails and the text fallback.
+- Send one test quote and one contact message from a phone. Check both emails arrive and that replying to the contact email reaches the sender.
 - Confirm the phone number, address, halal wording and Google rating on the pages.
 - Set the same hours in the Google Business Profile, Yelp and Apple Maps.
 - Submit `sitemap.xml` in Google Search Console.
-- Use the home page as the website link in the Google Business Profile and the Instagram bio. Add `?utm_source=instagram` to the Instagram one so the Sheet shows where catering leads come from.
+- Use the home page as the website link in the Google Business Profile and the Instagram bio. Add `?utm_source=instagram` to the Instagram one so request emails show where the lead came from.
 
 ## Analytics
 

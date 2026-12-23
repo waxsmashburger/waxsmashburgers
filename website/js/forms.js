@@ -1,4 +1,5 @@
-/* Wax Smash Burgers: quote form behaviour. needs js/config.js first */
+/* Wax Smash Burgers: quote and contact forms. Both post to /api/contact, which emails WAX.
+   If that fails or email is not set up, the visitor gets a pre-written text to send instead. */
 (function(){
 var PHONE='+19093495175';
 function newId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
@@ -52,13 +53,12 @@ function start(root){
     if(wrong.length){form.elements[wrong[0]].focus();return}
     var v=function(n){return form.elements[n].value.trim()},p=v('date').split('-');
     var text='Catering request for WAX\nEvent: '+v('event')+'\nDate: '+(+p[1])+'/'+(+p[2])+'/'+p[0]+'\nGuests: '+v('guests')+'\nZIP: '+v('zip')+'\nName: '+v('name')+'\nPhone: '+v('phone')+(v('notes')?'\nNotes: '+v('notes'):'');
-    var url=(window.WAX_CONFIG||{}).quoteEndpoint;
-    if(!url){track('quote_text_offered');show(false,text);return}
-    var data={id:id,page:location.pathname,source:SRC.source,campaign:SRC.campaign,website:v('website')};
+    var url='/api/contact';
+    var data={form:'quote',id:id,page:location.pathname,source:SRC.source,campaign:SRC.campaign,website:v('website')};
     Object.keys(msgs).concat('notes').forEach(function(n){data[n]=v(n)});
     var stop=new AbortController(),timer=setTimeout(function(){stop.abort()},15000);
     button.disabled=true;button.textContent='Sending...';
-    fetch(url,{method:'POST',body:JSON.stringify(data),signal:stop.signal}).then(function(r){return r.json()}).then(function(r){
+    fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:stop.signal}).then(function(r){return r.json()}).then(function(r){
       if(!r.ok)throw new Error(r.error||'not saved');
       track('quote_saved');show(true,text,v('phone'));
     }).catch(function(){track('quote_text_offered');show(false,text)}).then(function(){clearTimeout(timer);button.disabled=false;button.textContent=label});
@@ -78,7 +78,7 @@ document.querySelectorAll('[data-directions]').forEach(function(a){a.addEventLis
 start(document);
 })();
 
-/* Contact form. Saves through WAX_CONFIG.quoteEndpoint when set, otherwise hands off to a text message. */
+/* Contact form. Emails WAX through /api/contact, otherwise hands off to a text message. */
 (function(){
 window.WaxContact=function(root){
   var box=(root||document).querySelector('[data-contact]');if(!box)return;
@@ -105,13 +105,13 @@ window.WaxContact=function(root){
     e.preventDefault();
     var wrong=Object.keys(msgs).filter(mark);if(wrong.length){form.elements[wrong[0]].focus();return}
     var text='Message for WAX\nTopic: '+v('topic')+'\n'+v('message')+'\n\n'+v('name')+'\n'+v('email')+(v('phone')?'\n'+v('phone'):'');
-    var url=(window.WAX_CONFIG||{}).quoteEndpoint;if(!url){show(false,text);return}
+    var url='/api/contact';
     var src={};try{src=JSON.parse(sessionStorage.getItem('wax-src'))||{}}catch(x){}
     var data={form:'contact',id:id,page:location.pathname,source:src.source,campaign:src.campaign};
     ['name','email','phone','topic','message','website'].forEach(function(n){data[n]=v(n)});
     var stop=new AbortController(),timer=setTimeout(function(){stop.abort()},15000);
     button.disabled=true;button.textContent='Sending...';
-    fetch(url,{method:'POST',body:JSON.stringify(data),signal:stop.signal}).then(function(x){return x.json()}).then(function(x){
+    fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:stop.signal}).then(function(x){return x.json()}).then(function(x){
       if(!x.ok)throw new Error(x.error||'not saved');track('contact_sent');show(true,text);
     }).catch(function(){show(false,text)}).then(function(){clearTimeout(timer);button.disabled=false;button.textContent=label});
   });
