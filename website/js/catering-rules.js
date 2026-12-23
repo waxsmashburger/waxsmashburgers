@@ -5,6 +5,8 @@
   var R = {
     pricePerPerson: 20,
     minGuests: 100,
+    travelFeeFrom: 100,   // dollars, events more than travelMiles from West LA
+    travelMiles: 10,
     // Booth hours by weekday (0 = Sunday), in minutes after midnight. 1440 is midnight at the end of the day.
     booth: { 2: [1020, 1380], 3: [1020, 1380], 4: [1020, 1440], 5: [1020, 1440], 6: [1020, 1440] }
   };
