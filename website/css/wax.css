@@ -98,3 +98,5 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
 /* Gallery: reserve space for the Instagram widget so the page does not jump while it loads */
 .ig-feed{min-height:480px}
 .cater-cta{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding-bottom:var(--space-3);border-bottom:1px solid var(--line)}.cater-cta p{margin:0;font-size:18px}
+.field .note{color:var(--ink-soft);font-size:15px;line-height:20px}
+.menu.two{grid-template-columns:1fr 1fr}@media (max-width:820px){.menu.two{grid-template-columns:1fr}}

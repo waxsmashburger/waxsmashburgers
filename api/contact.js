@@ -8,9 +8,13 @@
 // Until RESEND_API_KEY and CONTACT_TO are set it answers 503, and the page asks the visitor
 // to try again or call.
 
+import '../website/js/catering-rules.js';
+
+const RULES = globalThis.WAX_CATERING;
+
 const LIMITS = {
   name: 100, email: 200, phone: 40, topic: 100, message: 5000,
-  event: 100, date: 20, guests: 10, city: 80, notes: 3000,
+  event: 100, date: 20, guests: 10, start: 5, end: 5, city: 80, notes: 3000,
   page: 200, source: 200, campaign: 200,
 };
 
@@ -58,9 +62,16 @@ function buildEmail(d) {
 
   const [y, m, day] = d.date.split('-');
   const date = y && m && day ? `${+m}/${+day}/${y}` : d.date;
-  const fields = rows([['Event', d.event], ['Date', date], ['Guests', d.guests], ['City', d.city], ['Name', d.name], ['Phone', d.phone], ['Email', d.email]]);
+  const span = RULES.span(d.date, d.start, d.end);
+  const time = `${RULES.time(d.start)} to ${RULES.time(d.end)}${span && span.overnight ? ' (next day)' : ''}`;
+  const under = RULES.underMinimum(d.guests, d.date, d.start, d.end);
+  const fields = rows([
+    ...(under ? [['Minimum', `Under minimum: ${d.guests} guests during booth hours (minimum ${RULES.minGuests})`]] : []),
+    ['Event', d.event], ['Date', date], ['Time', time], ['Guests', d.guests], ['City', d.city],
+    ['Name', d.name], ['Phone', d.phone], ['Email', d.email],
+  ]);
   return {
-    subject: `[waxsmashburgers.com] Catering quote: ${oneLine(d.event)}, ${date}, ${d.guests} guests`,
+    subject: `[waxsmashburgers.com] Catering quote${under ? ' [Under minimum]' : ''}: ${oneLine(d.event)}, ${date}, ${d.guests} guests`,
     replyTo: d.email,
     fields, message: d.notes, footer: rows(footer),
   };
@@ -100,7 +111,7 @@ export default async function handler(req, res) {
 
   const missing = d.form === 'contact'
     ? ['name', 'email', 'topic', 'message'].filter((k) => !d[k])
-    : ['event', 'date', 'guests', 'city', 'name', 'phone', 'email', 'notes'].filter((k) => !d[k]);
+    : ['event', 'date', 'guests', 'start', 'end', 'city', 'name', 'phone', 'email', 'notes'].filter((k) => !d[k]);
   if (missing.length) return res.status(400).json({ ok: false, error: `Missing: ${missing.join(', ')}` });
   if (!isEmail(d.email)) return res.status(400).json({ ok: false, error: 'Check the email address.' });
 

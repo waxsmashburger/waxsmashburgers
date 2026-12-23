@@ -24,14 +24,15 @@ function start(root){
   if(quick)quick.addEventListener('submit',function(e){
     e.preventDefault();
     ['event','date','guests'].forEach(function(n){form.elements[n].value=quick.elements[n].value});
-    var next=['event','date','guests','city'].filter(function(n){return !form.elements[n].value})[0]||'name';
+    var next=['event','date','guests','start','end','city'].filter(function(n){return !form.elements[n].value})[0]||'name';
     box.scrollIntoView();form.elements[next].focus({preventScroll:true});
   });
-  var msgs={event:'Pick the kind of event.',date:'Pick a date from today on.',guests:'Enter a guest count of 1 or more.',city:'Enter the city.',name:'Enter your name.',phone:'Enter a 10-digit phone number.',email:'Enter an email like name@example.com.',notes:'Tell us a little about your event.'};
+  var msgs={event:'Pick the kind of event.',date:'Pick a date from today on.',guests:'Enter a guest count of 1 or more.',start:'Pick a start time.',end:'Pick an end time that differs from the start.',city:'Enter the city.',name:'Enter your name.',phone:'Enter a 10-digit phone number.',email:'Enter an email like name@example.com.',notes:'Tell us a little about your event.'};
   function bad(n){
     var f=form.elements[n],v=f.value.trim();
     if(n==='phone')return v.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'').length!==10;
     if(n==='email')return !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+    if(n==='end'&&v&&v===form.elements.start.value)return true;
     return !v||!f.checkValidity();
   }
   function mark(n){
@@ -40,6 +41,12 @@ function start(root){
   }
   Object.keys(msgs).forEach(function(n){form.elements[n].addEventListener('input',function(){if(this.getAttribute('aria-invalid')==='true')mark(n)})});
   var button=el(form,'button[type=submit]'),label=button.textContent,id=newId();
+  /* Under the guest count: a note when a small group overlaps booth hours. It does not block sending. */
+  var RULES=window.WAX_CATERING,note=el(form,'#f-guests-note');
+  function under(){return !!RULES&&RULES.underMinimum(form.elements.guests.value,form.elements.date.value,form.elements.start.value,form.elements.end.value)}
+  function checkMin(){if(note)note.hidden=!under()}
+  ['guests','date','start','end'].forEach(function(n){form.elements[n].addEventListener('input',checkMin);form.elements[n].addEventListener('change',checkMin)});
+  checkMin();
   function v(n){return form.elements[n].value.trim()}
   var when='';
   function show(saved,phone,email){
