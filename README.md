@@ -2,6 +2,8 @@
 
 `website/` is plain HTML, CSS and JavaScript. There is no build step. `api/contact.js` is the only server code.
 
+After changing anything in `website/css` or `website/js`, run `python3 scripts/version-assets.py`. It stamps the CSS and JS links in every page with a hash of the file, so visitors get the new version right away instead of a cached copy.
+
 ## 1. Set up form emails
 
 The catering quote form and the contact form both post to `api/contact.js`, a Vercel function that emails WAX through [Resend](https://resend.com). Contact emails use the customer's address as reply-to, so replying goes straight to them. Quote requests include the customer's phone number to text back.
