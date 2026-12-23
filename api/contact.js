@@ -17,6 +17,10 @@ const LIMITS = {
 const clean = (v, max) => String(v ?? '').replace(/\r\n?/g, '\n').trim().slice(0, max);
 const oneLine = (v) => v.replace(/\s+/g, ' ');
 const escape = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const formatPhone = (s) => {
+  const d = s.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+  return d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : s;
+};
 const isEmail = (s) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s);
 
 function allowedOrigin(req) {
@@ -92,6 +96,7 @@ export default async function handler(req, res) {
 
   const d = { form: raw.form === 'contact' ? 'contact' : 'quote' };
   for (const [k, max] of Object.entries(LIMITS)) d[k] = clean(raw[k], max);
+  d.phone = formatPhone(d.phone);
 
   const missing = d.form === 'contact'
     ? ['name', 'email', 'topic', 'message'].filter((k) => !d[k])

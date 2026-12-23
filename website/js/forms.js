@@ -1,5 +1,7 @@
 /* Wax Smash Burgers: quote and contact forms. Both post to /api/contact, which emails WAX.
    If that fails or email is not set up, the visitor gets a pre-written text to send instead. */
+/* Show a US number as (805) 905-5010; leave anything else as typed. */
+function waxPhone(s){var d=String(s||'').replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');return d.length===10?'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6):String(s||'').trim()}
 (function(){
 var PHONE='+19093495175';
 function newId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
@@ -56,7 +58,7 @@ function start(root){
     var wrong=Object.keys(msgs).filter(mark);
     if(wrong.length){form.elements[wrong[0]].focus();return}
     var p=v('date').split('-');when=(+p[1])+'/'+(+p[2])+'/'+p[0];
-    var text='Catering request for WAX\nEvent: '+v('event')+'\nDate: '+(+p[1])+'/'+(+p[2])+'/'+p[0]+'\nGuests: '+v('guests')+'\nCity: '+v('city')+'\nName: '+v('name')+'\nPhone: '+v('phone')+'\nEmail: '+v('email')+'\nEvent details: '+v('notes');
+    var text='Catering request for WAX\nEvent: '+v('event')+'\nDate: '+(+p[1])+'/'+(+p[2])+'/'+p[0]+'\nGuests: '+v('guests')+'\nCity: '+v('city')+'\nName: '+v('name')+'\nPhone: '+waxPhone(v('phone'))+'\nEmail: '+v('email')+'\nEvent details: '+v('notes');
     var url='/api/contact/';
     var data={form:'quote',id:id,page:location.pathname,source:SRC.source,campaign:SRC.campaign,website:v('website')};
     Object.keys(msgs).forEach(function(n){data[n]=v(n)});
@@ -64,7 +66,7 @@ function start(root){
     button.disabled=true;button.textContent='Sending...';
     fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:stop.signal}).then(function(r){return r.json()}).then(function(r){
       if(!r.ok)throw new Error(r.error||'not saved');
-      track('quote_saved');show(true,text,v('phone'),v('email'));
+      track('quote_saved');show(true,text,waxPhone(v('phone')),v('email'));
     }).catch(function(){track('quote_text_offered');show(false,text)}).then(function(){clearTimeout(timer);button.disabled=false;button.textContent=label});
   });
   el(done,'[data-sms]').addEventListener('click',function(){track('quote_text')});
@@ -98,7 +100,7 @@ window.WaxContact=function(root){
   Object.keys(msgs).forEach(function(n){form.elements[n].addEventListener('input',function(){if(this.getAttribute('aria-invalid')==='true')mark(n)})});
   function show(saved,text){
     done.querySelector('h3').textContent=saved?'Thanks, '+v('name').split(/\s+/)[0]+'!':'One more tap';
-    done.querySelector('[data-body]').textContent=saved?'We will respond to '+(v('phone')?v('phone')+' or ':'')+v('email')+' within 24 hours.':'Text this to WAX at (909) 349-5175 to finish.';
+    done.querySelector('[data-body]').textContent=saved?'We will respond to '+(v('phone')?waxPhone(v('phone'))+' or ':'')+v('email')+' within 24 hours.':'Text this to WAX at (909) 349-5175 to finish.';
     done.querySelector('.msg').textContent=text;done.querySelector('.msg').hidden=saved;
     var sms=done.querySelector('[data-sms]');sms.href='sms:+19093495175?&body='+encodeURIComponent(text);sms.hidden=saved;
     done.querySelector('[data-edit]').hidden=saved;
@@ -107,7 +109,7 @@ window.WaxContact=function(root){
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var wrong=Object.keys(msgs).filter(mark);if(wrong.length){form.elements[wrong[0]].focus();return}
-    var text='Message for WAX\nTopic: '+v('topic')+'\n'+v('message')+'\n\n'+v('name')+'\n'+v('email')+(v('phone')?'\n'+v('phone'):'');
+    var text='Message for WAX\nTopic: '+v('topic')+'\n'+v('message')+'\n\n'+v('name')+'\n'+v('email')+(v('phone')?'\n'+waxPhone(v('phone')):'');
     var url='/api/contact/';
     var src={};try{src=JSON.parse(sessionStorage.getItem('wax-src'))||{}}catch(x){}
     var data={form:'contact',id:id,page:location.pathname,source:src.source,campaign:src.campaign};
