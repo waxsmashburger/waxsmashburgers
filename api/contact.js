@@ -95,7 +95,7 @@ export default async function handler(req, res) {
 
   const missing = d.form === 'contact'
     ? ['name', 'email', 'topic', 'message'].filter((k) => !d[k])
-    : ['event', 'date', 'guests', 'city', 'name', 'phone', 'email'].filter((k) => !d[k]);
+    : ['event', 'date', 'guests', 'city', 'name', 'phone', 'email', 'notes'].filter((k) => !d[k]);
   if (missing.length) return res.status(400).json({ ok: false, error: `Missing: ${missing.join(', ')}` });
   if (!isEmail(d.email)) return res.status(400).json({ ok: false, error: 'Check the email address.' });
 

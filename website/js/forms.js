@@ -26,7 +26,7 @@ function start(root){
     var next=['event','date','guests','city'].filter(function(n){return !form.elements[n].value})[0]||'name';
     box.scrollIntoView();form.elements[next].focus({preventScroll:true});
   });
-  var msgs={event:'Pick the kind of event.',date:'Pick a date from today on.',guests:'Enter a guest count of 1 or more.',city:'Enter the city.',name:'Enter your name.',phone:'Enter a 10-digit phone number.',email:'Enter an email like name@example.com.'};
+  var msgs={event:'Pick the kind of event.',date:'Pick a date from today on.',guests:'Enter a guest count of 1 or more.',city:'Enter the city.',name:'Enter your name.',phone:'Enter a 10-digit phone number.',email:'Enter an email like name@example.com.',notes:'Tell us a little about your event.'};
   function bad(n){
     var f=form.elements[n],v=f.value.trim();
     if(n==='phone')return v.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'').length!==10;
@@ -56,10 +56,10 @@ function start(root){
     var wrong=Object.keys(msgs).filter(mark);
     if(wrong.length){form.elements[wrong[0]].focus();return}
     var p=v('date').split('-');when=(+p[1])+'/'+(+p[2])+'/'+p[0];
-    var text='Catering request for WAX\nEvent: '+v('event')+'\nDate: '+(+p[1])+'/'+(+p[2])+'/'+p[0]+'\nGuests: '+v('guests')+'\nCity: '+v('city')+'\nName: '+v('name')+'\nPhone: '+v('phone')+'\nEmail: '+v('email')+(v('notes')?'\nNotes: '+v('notes'):'');
+    var text='Catering request for WAX\nEvent: '+v('event')+'\nDate: '+(+p[1])+'/'+(+p[2])+'/'+p[0]+'\nGuests: '+v('guests')+'\nCity: '+v('city')+'\nName: '+v('name')+'\nPhone: '+v('phone')+'\nEmail: '+v('email')+'\nEvent details: '+v('notes');
     var url='/api/contact/';
     var data={form:'quote',id:id,page:location.pathname,source:SRC.source,campaign:SRC.campaign,website:v('website')};
-    Object.keys(msgs).concat('notes').forEach(function(n){data[n]=v(n)});
+    Object.keys(msgs).forEach(function(n){data[n]=v(n)});
     var stop=new AbortController(),timer=setTimeout(function(){stop.abort()},15000);
     button.disabled=true;button.textContent='Sending...';
     fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:stop.signal}).then(function(r){return r.json()}).then(function(r){
