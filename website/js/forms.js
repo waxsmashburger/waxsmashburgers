@@ -44,7 +44,7 @@ function start(root){
   function show(saved,text,phone,email){
     var first=v('name').split(/\s+/)[0];
     el(done,'h3').textContent=saved?'Thanks, '+first+'!':'One more tap';
-    el(done,'[data-body]').textContent=saved?'We received your catering request for '+when+'. We\'ll reach out at '+phone+' or '+email+' with your quote.':'Text this to WAX at (909) 349-5175 to finish. Your quote comes back in the same thread.';
+    el(done,'[data-body]').textContent=saved?'We received your catering request for '+when+'. We\'ll reach out at '+phone+' or '+email+' to confirm your request, ask any additional questions, or provide an invoice for payment.':'Text this to WAX at (909) 349-5175 to finish. Your quote comes back in the same thread.';
     el(done,'.msg').textContent=text;el(done,'.msg').hidden=saved;
     var sms=el(done,'[data-sms]');sms.href='sms:'+PHONE+'?&body='+encodeURIComponent(text);sms.hidden=saved;
     el(done,'[data-edit]').hidden=saved;
