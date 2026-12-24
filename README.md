@@ -21,6 +21,14 @@ The catering quote form and the contact form both post to `api/contact.js`, a Ve
 
 Until `RESEND_API_KEY` and `CONTACT_TO` are set, or if sending fails, the visitor sees an error asking them to try again or call (909) 349-5175. Their entries stay in the form.
 
+## Local SEO pages
+
+`scripts/build-areas.py` builds the neighborhood pages (`/smash-burgers/<area>/`), the areas hub (`/smash-burgers/`), `/best-smash-burgers-los-angeles/`, `/halal-burgers-los-angeles/`, `sitemap.xml` and `llms.txt`, and adds "Areas we serve" to every footer. Areas near the stand get walk-up pages; South Bay and beyond get catering pages. The header, footer and business details come from `website/find-us/index.html`. Prices, hours and catering terms are repeated in the script, so when they change, update it and rerun:
+
+    python3 scripts/build-areas.py && python3 scripts/version-assets.py
+
+`robots.txt` is written by hand.
+
 ## Google reviews
 
 The reviews strip on the home page and the catering page loads WAX's Google rating, review count and two recent reviews from `/api/reviews/` (`api/reviews.js`, Google Places API). Only 4 and 5 star reviews with text are shown, and Google returns at most 5. Vercel caches the answer for 6 hours.

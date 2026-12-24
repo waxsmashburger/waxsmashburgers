@@ -1,4 +1,24 @@
+# WAX Smash Burgers: halal smash burgers in West LA (https://waxsmashburgers.com)
+# Every page is open to search engines and AI assistants. Only the form and review endpoints are off limits.
+
 User-agent: *
 Allow: /
+Disallow: /api/
+
+# AI search and assistant crawlers, named so it's clear they're welcome.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: CCBot
+Allow: /
+Disallow: /api/
 
 Sitemap: https://waxsmashburgers.com/sitemap.xml
