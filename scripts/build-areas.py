@@ -50,18 +50,22 @@ IMG = {
 # kind 'near': people can drive to the stand, so the page leads with the stand and adds catering.
 # kind 'far': South Bay and beyond, so the page leads with catering and adds the stand.
 AREAS = [
-    dict(slug='sawtelle', name='Sawtelle', kind='near', img='patty',
+    dict(slug='sawtelle', name='Sawtelle', kind='near', prep='on', img='patty',
          lead="The stand is at the south end of Sawtelle Blvd, where it meets National. If you're on Sawtelle, you're already on the way.",
          h2='Sawtelle, meet the smash burger',
          paras=["Sawtelle is one of the best food streets in Los Angeles, packed with ramen, boba and dessert spots between Olympic and Santa Monica Blvd. Keep heading south on Sawtelle, past the 10, and you'll reach the maroon WAX tent at National Blvd.",
                 "We do one thing: halal smash burgers, pressed thin on a hot steel griddle so the edges go crisp, then stacked with American cheese, WAX sauce, pickles, grilled onions and lettuce. Every burger is smashed when you order it."],
+         more=["After dinner on Sawtelle, WAX is the late stop: we're open until 11 PM on Tuesday and Wednesday, and until midnight Thursday through Saturday."],
+         faqs_more=[('Is there halal food on Sawtelle?', "Yes. WAX is a halal smash burger stand at the south end of Sawtelle Blvd, at National. The beef is halal, the bacon is beef bacon, and there's no pork on the menu.")],
          faq=('How far is WAX from Sawtelle Japantown?', "We're on the same street. Head south on Sawtelle Blvd, cross under the 10, and we're at the corner of National Blvd."),
          near=['west-la', 'palms', 'mar-vista', 'westwood']),
-    dict(slug='west-la', name='West LA', kind='near', img='tent',
+    dict(slug='west-la', name='West LA', kind='near', prep='in', img='tent',
          lead="WAX is a West LA stand, right at National and Sawtelle in 90064. Look for the maroon tent from 5 PM, Tuesday through Saturday.",
          h2='The West LA smash burger',
          paras=["West LA is home. Our tent goes up every evening the stand is open at 11321 National Blvd, on the corner of Sawtelle, just off the 405 and the 10.",
                 "Neighbors stop by for a WAX Double on the way home, a late Friday triple, or loaded fries to share. The beef is halal, the burgers are smashed to order, and the line moves fast."],
+         more=["We stay open late for West LA: until 11 PM on Tuesday and Wednesday, and until midnight Thursday through Saturday. For parties and office events, catering is $20 per person for a double smash burger, fries and a drink."],
+         faqs_more=[('Where can I get food late at night in West LA?', "WAX is open until 11 PM on Tuesday and Wednesday, and until midnight Thursday through Saturday, at National and Sawtelle.")],
          faq=('Is there parking near the stand?', "Most guests park on the nearby streets around National and Sawtelle. Check the posted signs, since rules change from block to block."),
          near=['sawtelle', 'palms', 'mar-vista', 'century-city']),
     dict(slug='palms', name='Palms', kind='near', img='double',
@@ -104,6 +108,8 @@ AREAS = [
          h2='Westwood, dinner is south of the 10',
          paras=["Westwood runs on UCLA schedules and late study nights. When you want a real burger, head south toward the 10 to the corner of National and Sawtelle.",
                 "Student groups, club events and dorm parties can book WAX too. Every guest gets a halal double smash burger, fries and a drink, cooked to order."],
+         more=["WAX is the halal choice near campus: halal beef, beef bacon and no pork on the menu, so the whole group can order. We're open until midnight Thursday through Saturday, which works for late study nights."],
+         faqs_more=[('Is there a halal burger near UCLA?', "Yes. WAX is a halal smash burger stand at National and Sawtelle, a short drive south of campus. The beef is halal and there's no pork on the menu.")],
          faq=('Do you cater UCLA student groups?', "Yes. Catering is $20 per person. During booth hours the minimum is 100 guests. Outside those hours we'll consider smaller groups."),
          near=['brentwood', 'century-city', 'sawtelle', 'west-la']),
     dict(slug='century-city', name='Century City', kind='near', img='line',
@@ -111,6 +117,8 @@ AREAS = [
          h2='Century City, off the clock',
          paras=["Century City is offices, the mall and a long workday. After it, a halal smash burger is a short drive west at National and Sawtelle.",
                 "For the office, we cater lunches, team events and building parties. We cook in a lot or courtyard and hand every guest a double smash burger, fries and a drink."],
+         more=["Office catering is simple to budget: $20 per person, the same for every guest, with a double smash burger, fries and a drink. The beef is halal, and vegetarian guests can have a veggie or Beyond Meat burger."],
+         faqs_more=[('Where can I get a halal burger near Century City?', "At WAX, a short drive west at 11321 National Blvd, on the corner of Sawtelle. The beef is halal and there's no pork on the menu.")],
          faq=('Can you cater in a Century City office building?', "Often, yes. We need space for a tent and griddle, usually a parking lot, courtyard or plaza. Check with building management and tell us what they allow."),
          near=['beverly-hills', 'westwood', 'west-la', 'brentwood']),
     dict(slug='venice', name='Venice', kind='near', img='jalapeno',
@@ -413,6 +421,14 @@ def cta_section(P, shade=False):
             f'<p class="lead" style="margin:var(--space-3) 0 var(--space-4)">We bring the tent, griddle and crew, and cook every burger to order at your event. $20 per person.</p>'
             f'<a class="btn" href="{P}catering/#quote">Request catering</a></div><div>{img("event", P)}</div></div></section>')
 
+def why_section(P):
+    pts = [('Halal', "Halal beef and beef bacon. There's no pork on the menu."),
+           ('Open late', 'Until 11 PM Tuesday and Wednesday, and until midnight Thursday through Saturday.'),
+           ('$20 catering', f'A double smash burger, fries and a drink for every guest, cooked at your event. <a href="{P}catering/">Catering</a>')]
+    items = ''.join(f'<div><dt>{t}</dt><dd class="soft">{d}</dd></div>' for t, d in pts)
+    return (f'<section class="sec shade"><div class="wrap duo"><div><h2 class="h2">Why WAX</h2></div>'
+            f'<div><dl class="plan">{items}</dl></div></div></section>')
+
 def faq_section(faqs, shade=False, h2='Good to know'):
     return f'<section class="sec{" shade" if shade else ""}"><div class="wrap faq"><h2 class="h2">{h2}</h2><dl>{faq_html(faqs)}</dl></div></section>'
 
@@ -423,16 +439,19 @@ for a in AREAS:
     path = f'smash-burgers/{a["slug"]}/'
     P = '../../'
     name = a['name']
-    paras_html = ''.join('<p style="margin-bottom:var(--space-3)">' + esc(p) + '</p>' for p in a['paras'])
+    paras_html = ''.join('<p style="margin-bottom:var(--space-3)">' + esc(p) + '</p>' for p in a['paras'] + a.get('more', []))
     intro = (f'<section class="sec" style="padding-top:var(--space-7)"><div class="wrap duo"><div><h2 class="h2">{esc(a["h2"])}</h2></div>'
              f'<div>{paras_html}<div style="margin-top:var(--space-4)">{img(a["img"], P)}</div></div></div></section>')
     service = {'@type': 'Service', 'name': f'Halal smash burger catering in {name}', 'serviceType': 'Catering',
                'provider': {'@id': BIZ['@id']}, 'areaServed': {'@type': 'Place', 'name': f'{name}, CA'},
                'offers': {'@type': 'Offer', 'price': '20.00', 'priceCurrency': 'USD', 'description': 'Per guest: one double smash burger, french fries and one drink, cooked to order at the event.'}}
     if a['kind'] == 'near':
-        title = f'Halal Smash Burgers near {name} | WAX Smash Burgers'
-        desc = f'Halal smash burgers cooked to order, a short drive from {name}. WAX is at National and Sawtelle in West LA, Tuesday to Saturday from 5 PM. Catering too.'
-        faqs = [a['faq'],
+        prep = a.get('prep', 'near')
+        title = f'Best Halal Smash Burgers {prep} {name} | WAX Smash Burgers'
+        if len(title) > 60:
+            title = f'Best Halal Smash Burgers {prep} {name} | WAX'
+        desc = f'Halal smash burgers cooked to order, a short drive from {name}. National and Sawtelle in West LA, open until midnight Thursday to Saturday.'
+        faqs = [a['faq']] + a.get('faqs_more', []) + [
                 (f'Where is the closest WAX to {name}?', f'Our stand is at 11321 National Blvd, Los Angeles, CA 90064, at the corner of Sawtelle. We\'re open {HOURS_LINE}.'),
                 ('Is WAX halal?', HALAL_A),
                 (f'Do you cater in {name}?', f'Yes. Catering is $20 per person for a double smash burger, fries and a drink, cooked at your event. 100 guest minimum during booth hours. See <a href="{P}catering/">catering</a>.')]
@@ -441,10 +460,10 @@ for a in AREAS:
             if q not in seen:
                 seen.add(q); uniq.append((q, ans))
         faqs = uniq
-        body = (hero(f'Halal smash burgers near {name}', a['lead'],
+        body = (hero(f'The best halal smash burgers {prep} {name}', a['lead'],
                      f'<a class="btn" data-directions href="{MAPS}">Get directions</a><a class="btn ghost" href="{P}menu/">See the menu</a>')
-                + DRIP + intro + stand_section(P) + menu_section(P) + faq_section(faqs, shade=True)
-                + links_section(P, a['near'], shade=False) + cta_section(P, shade=True))
+                + DRIP + intro + why_section(P) + stand_section(P, shade=False) + menu_section(P, shade=True) + faq_section(faqs)
+                + links_section(P, a['near'], shade=True) + cta_section(P))
     else:
         title = f'Halal Burger Catering in {name} | WAX Smash Burgers'
         desc = f'Halal smash burger catering in {name}. $20 per person for a double burger, fries and a drink, cooked to order at your event by the WAX crew.'
