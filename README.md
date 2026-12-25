@@ -65,3 +65,10 @@ If the domain is different, replace `https://waxsmashburgers.com` in the HTML fi
 Every page loads Google Tag Manager container `GTM-WM4TPJ79`, which sends Google Analytics (`G-99YTMC20S6`). Manage tags in Tag Manager, not in the HTML, and publish the container after changes.
 
 The site also pushes these events to `dataLayer`: `directions`, `quote_start`, `quote_saved`, `quote_failed`, `call`, `contact_sent`, `contact_failed`. To record one in Analytics, add a Custom Event trigger with that name in Tag Manager and attach it to a GA4 Event tag.
+
+## IndexNow (Bing and others)
+
+The key file `website/6a587b1291f9bb2f1e8d9e93d54ad761.txt` must stay on the site.
+`.github/workflows/indexnow.yml` runs after each push to `main` that changes HTML,
+waits for the deploy, then sends the changed page URLs to IndexNow.
+Manual: `python3 scripts/indexnow.py --all` (every sitemap URL) or pass URLs.
