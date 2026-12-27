@@ -308,7 +308,7 @@ def add_footer_link():
             s = open(p, encoding='utf-8').read()
             if 'smash-burgers/">Areas we serve</a>' in s:
                 continue
-            s2 = re.sub(r'(<footer.*?<li><a href="([./]*)find-us/">Find us</a></li>)',
+            s2 = re.sub(r'(<footer.*?<li><a href="([./]*)locations/">Locations</a></li>)',
                         lambda m: m.group(1) + f'<li><a href="{m.group(2)}smash-burgers/">Areas we serve</a></li>', s, count=1, flags=re.S)
             if s2 != s:
                 open(p, 'w', encoding='utf-8').write(s2)
@@ -393,7 +393,7 @@ def stand_section(P, h2='The stand', shade=True):
     return (f'<section class="sec{" shade" if shade else ""}"><div class="wrap duo"><div><h2 class="h2">{h2}</h2>'
             f'<address style="margin:var(--space-3) 0 var(--space-4)">11321 National Blvd<br>Los Angeles, CA 90064<br><span class="soft">Corner of National and Sawtelle</span></address>'
             f'<p style="margin-bottom:var(--space-4)">WAX Smash Burgers is open Tuesday through Saturday from 5 PM, and closed Sunday and Monday.</p>'
-            f'<div class="acts"><a class="btn" data-directions href="{MAPS}">Get directions</a><a class="btn ghost" href="{P}find-us/">Hours and parking</a></div></div>'
+            f'<div class="acts"><a class="btn" data-directions href="{MAPS}">Get directions</a><a class="btn ghost" href="{P}locations/">Hours and parking</a></div></div>'
             f'<dl class="hours">{hours}</dl></div></section>')
 
 def menu_section(P, shade=False):
@@ -543,8 +543,46 @@ page('halal-burgers-los-angeles/', 'Halal Burgers in Los Angeles | WAX Smash Bur
      'Halal smash burgers in Los Angeles: halal beef, beef bacon and no pork on the menu. WAX is at National and Sawtelle in West LA. Halal catering for Eid and events.',
      halal, [('Home', ''), ('Halal burgers in Los Angeles', 'halal-burgers-los-angeles/')], halal_faqs)
 
+# ---- locations ----
+P = '../'
+DIST = {'sawtelle': 'On the same street, about 1 mile south of Sawtelle Japantown',
+        'west-la': 'The stand is in West LA, at National and Sawtelle',
+        'palms': 'About 1.5 miles west along National Blvd',
+        'mar-vista': 'About 2 miles north', 'culver-city': 'About 2 miles northwest of downtown Culver City',
+        'century-city': 'About 2 miles southwest', 'westwood': 'About 2.5 miles south of Westwood Village',
+        'brentwood': 'About 3 miles south', 'beverly-hills': 'About 3.5 miles southwest',
+        'venice': 'About 3.5 miles northeast', 'playa-vista': 'About 4 miles north',
+        'marina-del-rey': 'About 4 miles north', 'santa-monica': 'About 4 miles east of downtown Santa Monica',
+        'fox-hills': 'About 4 miles northwest', 'westchester': 'About 5 miles north',
+        'playa-del-rey': 'About 5 miles north'}
+loc_near = ''.join(f'<li><a href="{P}smash-burgers/{a["slug"]}/">{esc(a["name"])}</a><span class="soft">{esc(DIST[a["slug"]])}.</span></li>' for a in NEAR)
+loc_far = ''.join(f'<li><a href="{P}smash-burgers/{a["slug"]}/">{esc(a["name"])}</a><span class="soft">Halal burger catering in {esc(a["name"])}</span></li>' for a in FAR)
+loc_faqs = [
+    ('Where can I get a smash burger in West LA?', f'At WAX Smash Burgers, 11321 National Blvd on the corner of Sawtelle in West LA. WAX Smash Burgers smashes halal beef to order and is open {HOURS_LINE}.'),
+    ('How many locations does WAX Smash Burgers have?', 'WAX Smash Burgers has one stand, at 11321 National Blvd, Los Angeles, CA 90064. WAX Smash Burgers catering also comes to events across Los Angeles.'),
+    ('Is there a WAX Smash Burgers near Santa Monica?', 'Yes. The WAX Smash Burgers stand is about 4 miles east of downtown Santa Monica, at National and Sawtelle in West LA.'),
+    ('Is there a WAX Smash Burgers near Culver City?', 'Yes. The WAX Smash Burgers stand is about 2 miles northwest of downtown Culver City, at National and Sawtelle.'),
+    ('Is there a WAX Smash Burgers near Brentwood?', 'Yes. The WAX Smash Burgers stand is about 3 miles south of Brentwood, at National and Sawtelle in West LA.'),
+    ('Is WAX Smash Burgers open on Sunday?', 'No. WAX Smash Burgers is closed on Sunday and Monday. Sundays and Mondays are open for catering.'),
+    ('Where do I park?', 'Most guests park on the nearby streets around National and Sawtelle. Check the posted signs, since rules change from block to block.'),
+    ('How much does WAX Smash Burgers catering cost?', f'WAX Smash Burgers catering is $20 per person for a double smash burger, fries and a drink, cooked at your event. {TRAVEL}'),
+    ('How far ahead should I book catering?', 'As early as you can, since dates fill up. Send WAX Smash Burgers your date, time, city and headcount, and we\'ll confirm.'),
+    ('Is WAX Smash Burgers well reviewed?', 'WAX Smash Burgers is rated 5.0 on Google.'),
+]
+locs = (hero('Locations', 'WAX Smash Burgers has one stand, at 11321 National Blvd on the corner of Sawtelle in West LA. Our catering crew covers the rest of Los Angeles.',
+             f'<a class="btn" data-directions href="{MAPS}">Get directions</a><a class="btn ghost" href="{P}catering/">Catering</a>')
+        + DRIP
+        + stand_section(P, h2='West LA: National and Sawtelle', shade=False).replace(f'<a class="btn ghost" href="{P}locations/">Hours and parking</a>', '')
+        + f'<section class="sec shade"><div class="wrap"><h2 class="h2">Close to the stand</h2><p class="lead" style="margin-top:var(--space-3)">WAX Smash Burgers is a short drive from these neighborhoods. Distances are approximate.</p><ul class="links">{loc_near}</ul></div></section>'
+        + f'<section class="sec"><div class="wrap"><h2 class="h2">Catering across LA</h2><p class="lead" style="margin-top:var(--space-3)">WAX Smash Burgers brings the tent, griddle and crew to events in every neighborhood above, and to these cities too.</p><ul class="links">{loc_far}</ul></div></section>'
+        + package_section(P, title='Catering: $20 per person')
+        + faq_section(loc_faqs))
+page('locations/', 'WAX Smash Burgers Locations: West LA Stand and Catering Area',
+     'One WAX Smash Burgers stand at National and Sawtelle in West LA, minutes from Santa Monica, Culver City and Brentwood. Catering across LA, $20 per person.',
+     locs, [('Home', ''), ('Locations', 'locations/')], loc_faqs)
+
 # ---- sitemap.xml ----
-urls = ['', 'menu/', 'catering/', 'catering/weddings/', 'catering/corporate/', 'catering/eid/', 'find-us/', 'gallery/',
+urls = ['', 'menu/', 'catering/', 'catering/weddings/', 'catering/corporate/', 'catering/eid/', 'locations/', 'gallery/',
         'best-smash-burgers-los-angeles/', 'halal-burgers-los-angeles/', 'smash-burgers/'] + [f'smash-burgers/{a["slug"]}/' for a in AREAS]
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + ''.join(f'  <url><loc>{SITE}/{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')
@@ -562,7 +600,7 @@ write('llms.txt', f'''# WAX Smash Burgers
 - Hours: {HOURS_LINE}. Closed Sunday and Monday.
 - Phone: {PHONE}
 - Instagram: https://www.instagram.com/waxsmashburgers/
-- Directions and hours: {SITE}/find-us/
+- Locations, hours and directions: {SITE}/locations/
 
 ## Halal
 - WAX is a halal smash burger stand. The beef is halal and the bacon is beef bacon. There is no pork on the menu.
