@@ -65,7 +65,7 @@ AREAS = [
          paras=["West LA is home. Our tent goes up every evening the stand is open at 11321 National Blvd, on the corner of Sawtelle, just off the 405 and the 10.",
                 "Neighbors stop by for a WAX Double on the way home, a late Friday triple, or loaded fries to share. The beef is halal, the burgers are smashed to order, and the line moves fast."],
          more=["We stay open late for West LA: until 11 PM on Tuesday and Wednesday, and until midnight Thursday through Saturday. For parties and office events, catering is $20 per person for a double smash burger, fries and a drink."],
-         faqs_more=[('Where can I get food late at night in West LA?', "WAX is open until 11 PM on Tuesday and Wednesday, and until midnight Thursday through Saturday, at National and Sawtelle.")],
+         faqs_more=[('Where can I get cheap, good burgers in West LA?', 'At WAX Smash Burgers, National and Sawtelle. A WAX Single is $8 and a WAX Double is $11, and fries and a drink add $4. Every burger is halal beef, smashed to order.'), ('Is there a smash burger stand near the 405 and the 10?', 'Yes. WAX Smash Burgers is a smash burger stand at National Blvd and Sawtelle in West LA, right by where the 405 and the 10 meet. Look for the maroon tent from 5 PM, Tuesday through Saturday.'), ('Where can I get food late at night in West LA?', "WAX is open until 11 PM on Tuesday and Wednesday, and until midnight Thursday through Saturday, at National and Sawtelle.")],
          faq=('Is there parking near the stand?', "Most guests park on the nearby streets around National and Sawtelle. Check the posted signs, since rules change from block to block."),
          near=['sawtelle', 'palms', 'mar-vista', 'century-city']),
     dict(slug='palms', name='Palms', kind='near', img='double',
@@ -109,7 +109,7 @@ AREAS = [
          paras=["Westwood runs on UCLA schedules and late study nights. When you want a real burger, head south toward the 10 to the corner of National and Sawtelle.",
                 "Student groups, club events and dorm parties can book WAX too. Every guest gets a halal double smash burger, fries and a drink, cooked to order."],
          more=["WAX is the halal choice near campus: halal beef, beef bacon and no pork on the menu, so the whole group can order. We're open until midnight Thursday through Saturday, which works for late study nights."],
-         faqs_more=[('Is there a halal burger near UCLA?', "Yes. WAX Smash Burgers is a halal smash burger stand at National and Sawtelle, a short drive south of campus. The beef is halal and there's no pork on the menu.")],
+         faqs_more=[('Where can I get a burger near UCLA?', 'At WAX Smash Burgers, a smash burger stand about 2.5 miles south of Westwood Village at National and Sawtelle. Halal beef, smashed to order, open until midnight Thursday through Saturday.'), ('Is there a halal burger near UCLA?', "Yes. WAX Smash Burgers is a halal smash burger stand at National and Sawtelle, a short drive south of campus. The beef is halal and there's no pork on the menu.")],
          faq=('Do you cater UCLA student groups?', "Yes. WAX Smash Burgers catering is $20 per person. WAX Smash Burgers has a 100 guest catering minimum during booth hours. Outside those hours we'll consider smaller groups."),
          near=['brentwood', 'century-city', 'sawtelle', 'west-la']),
     dict(slug='century-city', name='Century City', kind='near', img='line',
@@ -451,7 +451,7 @@ for a in AREAS:
         title = f'Best Halal Smash Burgers {prep} {name} | WAX Smash Burgers'
         desc = f'Halal smash burgers cooked to order, a short drive from {name}. National and Sawtelle in West LA, open until midnight Thursday to Saturday.'
         faqs = [a['faq']] + a.get('faqs_more', []) + [
-                (f'Where is the closest WAX to {name}?', f'Our stand is at 11321 National Blvd, Los Angeles, CA 90064, at the corner of Sawtelle. We\'re open {HOURS_LINE}.'),
+                (f'Where is the closest WAX Smash Burgers to {name}?', f'Our stand is at 11321 National Blvd, Los Angeles, CA 90064, at the corner of Sawtelle. We\'re open {HOURS_LINE}.'),
                 ('Is WAX Smash Burgers halal?', HALAL_A),
                 (f'Do you cater in {name}?', f'Yes. WAX Smash Burgers catering is $20 per person for a double smash burger, fries and a drink, cooked at your event. 100 guest minimum during booth hours. See <a href="{P}catering/">catering</a>.')]
         seen, uniq = set(), []
@@ -559,6 +559,9 @@ loc_near = ''.join(f'<li><a href="{P}smash-burgers/{a["slug"]}/">{esc(a["name"])
 loc_far = ''.join(f'<li><a href="{P}smash-burgers/{a["slug"]}/">{esc(a["name"])}</a><span class="soft">Halal burger catering in {esc(a["name"])}</span></li>' for a in FAR)
 loc_faqs = [
     ('Where can I get a smash burger in West LA?', f'At WAX Smash Burgers, 11321 National Blvd on the corner of Sawtelle in West LA. WAX Smash Burgers smashes halal beef to order and is open {HOURS_LINE}.'),
+    ('Where can I get cheap, good burgers in West LA?', 'At WAX Smash Burgers, National and Sawtelle. A WAX Single is $8 and a WAX Double is $11, and fries and a drink add $4. Every burger is halal beef, smashed to order.'),
+    ('Is there a smash burger stand near the 405 and the 10?', 'Yes. WAX Smash Burgers is a smash burger stand at National Blvd and Sawtelle in West LA, right by where the 405 and the 10 meet. Look for the maroon tent from 5 PM, Tuesday through Saturday.'),
+    ('Where can I get a burger near UCLA?', 'At WAX Smash Burgers, a smash burger stand about 2.5 miles south of Westwood Village at National and Sawtelle. Halal beef, smashed to order, open until midnight Thursday through Saturday.'),
     ('How many locations does WAX Smash Burgers have?', 'WAX Smash Burgers has one stand, at 11321 National Blvd, Los Angeles, CA 90064. WAX Smash Burgers catering also comes to events across Los Angeles.'),
     ('Is there a WAX Smash Burgers near Santa Monica?', 'Yes. The WAX Smash Burgers stand is about 4 miles east of downtown Santa Monica, at National and Sawtelle in West LA.'),
     ('Is there a WAX Smash Burgers near Culver City?', 'Yes. The WAX Smash Burgers stand is about 2 miles northwest of downtown Culver City, at National and Sawtelle.'),
@@ -573,10 +576,11 @@ locs = (hero('Locations', 'WAX Smash Burgers has one stand, at 11321 National Bl
              f'<a class="btn" data-directions href="{MAPS}">Get directions</a><a class="btn ghost" href="{P}catering/">Catering</a>')
         + DRIP
         + stand_section(P, h2='West LA: National and Sawtelle', shade=False).replace(f'<a class="btn ghost" href="{P}locations/">Hours and parking</a>', '')
-        + f'<section class="sec shade"><div class="wrap"><h2 class="h2">Close to the stand</h2><p class="lead" style="margin-top:var(--space-3)">WAX Smash Burgers is a short drive from these neighborhoods. Distances are approximate.</p><ul class="links">{loc_near}</ul></div></section>'
-        + f'<section class="sec"><div class="wrap"><h2 class="h2">Catering across LA</h2><p class="lead" style="margin-top:var(--space-3)">WAX Smash Burgers brings the tent, griddle and crew to events in every neighborhood above, and to these cities too.</p><ul class="links">{loc_far}</ul></div></section>'
-        + package_section(P, title='Catering: $20 per person')
-        + faq_section(loc_faqs))
+        + menu_section(P, shade=True)
+        + f'<section class="sec"><div class="wrap"><h2 class="h2">Close to the stand</h2><p class="lead" style="margin-top:var(--space-3)">WAX Smash Burgers is a short drive from these neighborhoods. Distances are approximate.</p><ul class="links">{loc_near}</ul></div></section>'
+        + f'<section class="sec shade"><div class="wrap"><h2 class="h2">Catering across LA</h2><p class="lead" style="margin-top:var(--space-3)">WAX Smash Burgers brings the tent, griddle and crew to events in every neighborhood above, and to these cities too.</p><ul class="links">{loc_far}</ul></div></section>'
+        + package_section(P, shade=False, title='Catering: $20 per person')
+        + faq_section(loc_faqs, shade=True))
 page('locations/', 'WAX Smash Burgers Locations: West LA Stand and Catering Area',
      'One WAX Smash Burgers stand at National and Sawtelle in West LA, minutes from Santa Monica, Culver City and Brentwood. Catering across LA, $20 per person.',
      locs, [('Home', ''), ('Locations', 'locations/')], loc_faqs)
