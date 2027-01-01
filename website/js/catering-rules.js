@@ -4,7 +4,8 @@
 (function (g) {
   var R = {
     pricePerPerson: 20,
-    minGuests: 100,
+    minGuests: 100,       // any part of the event inside booth hours
+    minGuestsOther: 50,   // all other times
     travelFeeFrom: 100,   // dollars, events more than travelMiles from West LA
     travelMiles: 10,
     // Booth hours by weekday (0 = Sunday), in minutes after midnight. 1440 is midnight at the end of the day.
@@ -38,9 +39,14 @@
     return false;
   };
 
+  // The guest minimum that applies to this event: 100 during booth hours, 50 otherwise.
+  R.minFor = function (date, start, end) {
+    return R.duringBooth(date, start, end) ? R.minGuests : R.minGuestsOther;
+  };
+
   R.underMinimum = function (guests, date, start, end) {
     var n = +guests;
-    return n > 0 && n < R.minGuests && R.duringBooth(date, start, end);
+    return n > 0 && !!R.span(date, start, end) && n < R.minFor(date, start, end);
   };
 
   // "19:00" -> "7:00 PM"

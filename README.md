@@ -2,7 +2,7 @@
 
 `website/` is plain HTML, CSS and JavaScript. There is no build step. `api/contact.js` is the only server code.
 
-Catering price ($20 per person), the 100-guest minimum, the travel fee (from $100 beyond 10 miles of West LA) and the booth hours live in `website/js/catering-rules.js`. The quote form uses it to show the minimum note under Guests, and `api/contact.js` uses it to mark emails "Under minimum" (guests under 100 and any part of the event inside booth hours; events can run past midnight). The page copy repeats these numbers in plain HTML for visitors and search engines, so if they change, update the catering pages and the home page FAQ too.
+Catering price ($20 per person), the guest minimums (100 during booth hours, 50 at other times), the travel fee (from $100 beyond 10 miles of West LA) and the booth hours live in `website/js/catering-rules.js`. The quote form uses it to show the minimum note under Guests, and `api/contact.js` uses it to mark emails "Under minimum" (under 100 guests with any part of the event inside booth hours, or under 50 at other times; events can run past midnight). Both forms also ask "How did you hear about us?"; the answer is in the email, and on success the page pushes a `form_success` event to the dataLayer with `form_type` and `lead_source` only (no name, email, phone or message). The page copy repeats these numbers in plain HTML for visitors and search engines, so if they change, update the catering pages and the home page FAQ too.
 
 After changing anything in `website/css` or `website/js`, run `python3 scripts/version-assets.py`. It stamps the CSS and JS links in every page with a hash of the file, so visitors get the new version right away instead of a cached copy.
 

@@ -9,7 +9,7 @@ Writes:
   website/best-smash-burgers-los-angeles/      "best smash burger in LA"
   website/halal-burgers-los-angeles/           halal burgers in Los Angeles
   website/sitemap.xml, website/llms.txt
-It also adds an "Areas we serve" link to the footer of every page.
+It also adds "Areas we serve", "Best smash burgers in LA" and "Halal burgers in LA" links to the footer of every page.
 
 The header, footer and business details are copied from website/find-us/index.html, so edit
 those there. Prices, hours and catering numbers below repeat what the other pages say: if they
@@ -80,7 +80,7 @@ AREAS = [
          h2='Mar Vista, head north',
          paras=["Mar Vista knows good food. The Sunday farmers market on Grand View is a neighborhood ritual. For a smash burger, head north to National Blvd and find our tent at the corner of Sawtelle.",
                 "Grab a WAX Double for dinner, or bring the kids for singles and fries. If you're planning a Mar Vista block party or birthday, we can bring the whole stand to you."],
-         faq=('Can WAX cater a block party in Mar Vista?', "Yes. WAX Smash Burgers catering is $20 per person for a double smash burger, fries and a drink. WAX Smash Burgers has a 100 guest catering minimum during booth hours. Outside those hours we'll consider smaller groups."),
+         faq=('Can WAX cater a block party in Mar Vista?', "Yes. WAX Smash Burgers catering is $20 per person for a double smash burger, fries and a drink. WAX Smash Burgers has a 100 guest catering minimum during booth hours. At all other times, the minimum is 50 guests."),
          near=['palms', 'venice', 'culver-city', 'west-la']),
     dict(slug='culver-city', name='Culver City', kind='near', img='cheese',
          lead="From Downtown Culver City to the studios, WAX is a short drive away at National and Sawtelle in West LA.",
@@ -110,7 +110,7 @@ AREAS = [
                 "Student groups, club events and dorm parties can book WAX too. Every guest gets a halal double smash burger, fries and a drink, cooked to order."],
          more=["WAX is the halal choice near campus: halal beef, beef bacon and no pork on the menu, so the whole group can order. We're open until midnight Thursday through Saturday, which works for late study nights."],
          faqs_more=[('Where can I get a burger near UCLA?', 'At WAX Smash Burgers, a smash burger stand about 2.5 miles south of Westwood Village at National and Sawtelle. Halal beef, smashed to order, open until midnight Thursday through Saturday.'), ('Is there a halal burger near UCLA?', "Yes. WAX Smash Burgers is a halal smash burger stand at National and Sawtelle, a short drive south of campus. The beef is halal and there's no pork on the menu.")],
-         faq=('Do you cater UCLA student groups?', "Yes. WAX Smash Burgers catering is $20 per person. WAX Smash Burgers has a 100 guest catering minimum during booth hours. Outside those hours we'll consider smaller groups."),
+         faq=('Do you cater UCLA student groups?', "Yes. WAX Smash Burgers catering is $20 per person. WAX Smash Burgers has a 100 guest catering minimum during booth hours. At all other times, the minimum is 50 guests."),
          near=['brentwood', 'century-city', 'sawtelle', 'west-la']),
     dict(slug='century-city', name='Century City', kind='near', img='line',
          lead="Century City's towers are a short drive from the WAX stand at National and Sawtelle in West LA.",
@@ -154,7 +154,7 @@ AREAS = [
          h2='Westchester, north on the 405',
          paras=["Westchester has LMU, LAX next door and plenty of families. When you want a smash burger, head north to West LA, where our tent stands at National and Sawtelle.",
                 "LMU groups, schools and churches in Westchester can book WAX catering, with burgers cooked live for every guest."],
-         faq=('Do you cater LMU events?', "Yes. WAX Smash Burgers catering is $20 per person for a double smash burger, fries and a drink. WAX Smash Burgers has a 100 guest catering minimum during booth hours."),
+         faq=('Do you cater LMU events?', "Yes. WAX Smash Burgers catering is $20 per person for a double smash burger, fries and a drink. WAX Smash Burgers has a 100 guest catering minimum during booth hours and a 50 guest minimum at other times."),
          near=['playa-vista', 'playa-del-rey', 'fox-hills', 'inglewood']),
     dict(slug='fox-hills', name='Fox Hills', kind='near', img='double',
          lead="Fox Hills to the WAX stand is a quick drive. Halal smash burgers at National and Sawtelle in West LA.",
@@ -176,13 +176,13 @@ AREAS = [
          h2='Inglewood events, cooked on site',
          paras=["Inglewood is home to SoFi Stadium and the Kia Forum, and it hosts big gatherings of its own: family reunions, church events, graduations and block parties. WAX brings the tent and griddle and smashes every burger to order.",
                 "Every guest gets a halal double smash burger, fries and a drink. We cook from the time you choose until the last guest is served."],
-         faq=('Do you cater church and community events in Inglewood?', "Yes. WAX Smash Burgers has a 100 guest catering minimum during booth hours. On Sundays, Mondays and before 5 PM, we'll consider smaller groups."),
+         faq=('Do you cater church and community events in Inglewood?', "Yes. WAX Smash Burgers has a 100 guest catering minimum during booth hours. On Sundays, Mondays and before 5 PM, the minimum is 50 guests."),
          near=['hawthorne', 'westchester', 'fox-hills', 'lawndale']),
     dict(slug='hawthorne', name='Hawthorne', kind='far', img='line',
          lead="Halal burger catering for Hawthorne offices, schools and parties. $20 per person, cooked to order.",
          h2='Hawthorne, lunch off the griddle',
          paras=["Hawthorne has aerospace campuses, schools and busy neighborhoods. WAX catering fits all of them: we set up in your lot or courtyard and serve a hot double smash burger to every guest.",
-                "Office lunches on weekdays fall outside our booth hours, so teams under 100 can ask. Larger events can book any day."],
+                "Office lunches on weekdays fall outside our booth hours, so the minimum is 50 guests. Events of 100 or more can book any day."],
          faq=('Can you cater a lunch for an aerospace or tech team in Hawthorne?', "Yes. Tell us the headcount, the serving window and where we can set up. We'll confirm details and send an invoice."),
          near=['inglewood', 'lawndale', 'el-segundo', 'gardena']),
     dict(slug='lawndale', name='Lawndale', kind='far', img='cheese',
@@ -225,21 +225,21 @@ AREAS = [
          h2='Torrance, one burger for every event',
          paras=["Torrance is big enough for every kind of event: school carnivals, graduations, company gatherings near Del Amo and weddings across the city. A hot smash burger fits all of them.",
                 "WAX brings the tent, griddle and crew. Every guest gets a halal double smash burger, fries and a drink."],
-         faq=('Do you cater school events in Torrance?', "Yes. Carnivals, graduations and fundraisers all work. WAX Smash Burgers has a 100 guest catering minimum during booth hours. Outside those hours, we'll consider smaller groups."),
+         faq=('Do you cater school events in Torrance?', "Yes. Carnivals, graduations and fundraisers all work. WAX Smash Burgers has a 100 guest catering minimum during booth hours. At all other times, the minimum is 50 guests."),
          near=['redondo-beach', 'gardena', 'lomita', 'lawndale']),
     dict(slug='gardena', name='Gardena', kind='far', img='cheese',
          lead="Halal smash burgers cooked live at your Gardena event. $20 per person for a double burger, fries and a drink.",
          h2='Gardena, a burger stand at your event',
          paras=["Gardena is a city of families, small businesses and great food. For your next party, school event or company lunch, WAX brings the whole burger stand.",
                 "Every guest gets a halal double smash burger, fries and a drink, cooked to order."],
-         faq=('Do you cater on weekends?', "Yes. Booth hours are Tuesday through Saturday evenings, and during those hours WAX Smash Burgers has a 100 guest catering minimum. Sundays and Mondays are open for smaller groups."),
+         faq=('Do you cater on weekends?', "Yes. Booth hours are Tuesday through Saturday evenings, and during those hours WAX Smash Burgers has a 100 guest catering minimum. On Sundays and Mondays, the minimum is 50 guests."),
          near=['torrance', 'hawthorne', 'lawndale', 'inglewood']),
     dict(slug='lomita', name='Lomita', kind='far', img='event',
          lead="Halal smash burger catering for Lomita parties and community events. $20 per person.",
          h2='Lomita, a small city with big parties',
          paras=["Lomita is a small city between Torrance and the Palos Verdes hills, known for backyard gatherings and community events. WAX brings the tent and griddle and cooks for every guest.",
                 "Each guest gets a halal double smash burger, fries and a drink. Vegetarian and loaded fries options are available on request."],
-         faq=('Is there a minimum?', "WAX Smash Burgers catering has a 100 guest minimum during booth hours (Tuesday and Wednesday 5 to 11 PM, Thursday through Saturday 5 PM to midnight). Outside those hours, we'll consider smaller groups."),
+         faq=('Is there a minimum?', "WAX Smash Burgers catering has a 100 guest minimum during booth hours (Tuesday and Wednesday 5 to 11 PM, Thursday through Saturday 5 PM to midnight). At all other times, the minimum is 50 guests."),
          near=['torrance', 'san-pedro', 'wilmington', 'gardena']),
     dict(slug='wilmington', name='Wilmington', kind='far', img='patty',
          lead="Halal burger catering for Wilmington events, crews and families. $20 per person, cooked to order.",
@@ -281,7 +281,7 @@ AREAS = [
          h2='East LA, the party comes with burgers',
          paras=["East LA is a community of big families and bigger celebrations: birthdays, graduations, quinceañeras and church events. WAX brings the tent and griddle so the host can enjoy the party.",
                 "Every guest gets a halal double smash burger, fries and a drink, smashed to order. Loaded fries can replace the burger on request."],
-         faq=('Do you cater quinceañeras and graduation parties?', "Yes. WAX Smash Burgers has a 100 guest catering minimum during booth hours. On Sundays, Mondays and before 5 PM, we'll consider smaller groups."),
+         faq=('Do you cater quinceañeras and graduation parties?', "Yes. WAX Smash Burgers has a 100 guest catering minimum during booth hours. On Sundays, Mondays and before 5 PM, the minimum is 50 guests."),
          near=['downtown-la', 'hollywood', 'long-beach', 'inglewood']),
 ]
 BY = {a['slug']: a for a in AREAS}
@@ -306,10 +306,13 @@ def add_footer_link():
                 continue
             p = os.path.join(dirpath, fn)
             s = open(p, encoding='utf-8').read()
-            if 'smash-burgers/">Areas we serve</a>' in s:
-                continue
-            s2 = re.sub(r'(<footer.*?<li><a href="([./]*)locations/">Locations</a></li>)',
-                        lambda m: m.group(1) + f'<li><a href="{m.group(2)}smash-burgers/">Areas we serve</a></li>', s, count=1, flags=re.S)
+            s2 = s
+            if 'smash-burgers/">Areas we serve</a>' not in s2:
+                s2 = re.sub(r'(<footer.*?<li><a href="([./]*)locations/">Locations</a></li>)',
+                            lambda m: m.group(1) + f'<li><a href="{m.group(2)}smash-burgers/">Areas we serve</a></li>', s2, count=1, flags=re.S)
+            if 'halal-burgers-los-angeles/">Halal burgers in LA</a>' not in s2:
+                s2 = re.sub(r'(<footer.*?<li><a href="([./]*)smash-burgers/">Areas we serve</a></li>)',
+                            lambda m: m.group(1) + f'<li><a href="{m.group(2)}best-smash-burgers-los-angeles/">Best smash burgers in LA</a></li><li><a href="{m.group(2)}halal-burgers-los-angeles/">Halal burgers in LA</a></li>', s2, count=1, flags=re.S)
             if s2 != s:
                 open(p, 'w', encoding='utf-8').write(s2)
 
@@ -409,7 +412,7 @@ def package_section(P, shade=True, title='$20 per person'):
             f'<div><dt>French fries</dt></div><div><dt>A drink</dt><dd class="soft">A variety of soft drinks and water.</dd></div>'
             f'<div><dt>Vegetarian options</dt><dd class="soft">In place of the beef burger: a veggie burger or a Beyond Meat smash burger.</dd></div>'
             f'<div><dt>Loaded fries</dt><dd class="soft">On request, in place of the smash burger.</dd></div></dl>'
-            f'<p style="margin:var(--space-4) 0">WAX Smash Burgers catering has a 100 guest minimum during booth hours. Outside those hours, we\'ll consider smaller groups. {TRAVEL}</p>'
+            f'<p style="margin:var(--space-4) 0">WAX Smash Burgers catering has a 100 guest minimum during booth hours. At all other times, the minimum is 50 guests. {TRAVEL}</p>'
             f'<a class="btn" href="{P}catering/#quote">Get a catering quote</a></div></div></section>')
 
 def links_section(P, slugs, h2='Nearby', shade=True, extra=''):
@@ -453,7 +456,7 @@ for a in AREAS:
         faqs = [a['faq']] + a.get('faqs_more', []) + [
                 (f'Where is the closest WAX Smash Burgers to {name}?', f'Our stand is at 11321 National Blvd, Los Angeles, CA 90064, at the corner of Sawtelle. We\'re open {HOURS_LINE}.'),
                 ('Is WAX Smash Burgers halal?', HALAL_A),
-                (f'Do you cater in {name}?', f'Yes. WAX Smash Burgers catering is $20 per person for a double smash burger, fries and a drink, cooked at your event. 100 guest minimum during booth hours. See <a href="{P}catering/">catering</a>.')]
+                (f'Do you cater in {name}?', f'Yes. WAX Smash Burgers catering is $20 per person for a double smash burger, fries and a drink, cooked at your event. 100 guest minimum during booth hours and 50 guests at other times. See <a href="{P}catering/">catering</a>.')]
         seen, uniq = set(), []
         for q, ans in faqs:
             if q not in seen:
@@ -469,7 +472,7 @@ for a in AREAS:
         faqs = [a['faq'],
                 (f'How much does catering in {name} cost?', f'WAX Smash Burgers catering is $20 per person. That covers a double smash burger, fries and a drink for each guest. {TRAVEL}'),
                 ('Is WAX Smash Burgers halal?', HALAL_A),
-                ('Is there a minimum?', 'Yes. WAX Smash Burgers catering has a 100 guest minimum when the event is during booth hours: Tuesday and Wednesday 5 to 11 PM, Thursday through Saturday 5 PM to midnight. Outside those hours, we\'ll consider smaller groups.')]
+                ('Is there a minimum?', 'Yes. WAX Smash Burgers catering has a 100 guest minimum when the event is during booth hours: Tuesday and Wednesday 5 to 11 PM, Thursday through Saturday 5 PM to midnight. At all other times, the minimum is 50 guests.')]
         seen, uniq = set(), []
         for q, ans in faqs:
             if q not in seen:
@@ -619,7 +622,7 @@ write('llms.txt', f'''# WAX Smash Burgers
 ## Catering
 - $20 per person. Each guest gets a double smash burger (two halal beef patties, American cheese, WAX sauce, pickles, grilled onions, lettuce), french fries and a drink (a variety of soft drinks and water), cooked to order at the event.
 - Vegetarian guests can have a veggie burger or a Beyond Meat smash burger instead of the beef burger. Loaded fries can replace the burger on request.
-- Minimum: 100 guests when the event overlaps booth hours (Tuesday and Wednesday 5 to 11 PM, Thursday through Saturday 5 PM to midnight). Outside those hours, smaller groups are considered.
+- Minimum: 100 guests when the event overlaps booth hours (Tuesday and Wednesday 5 to 11 PM, Thursday through Saturday 5 PM to midnight). At all other times, the minimum is 50 guests.
 - Travel: {TRAVEL}
 - WAX brings the tent, griddle and crew. Nothing is cooked ahead.
 - Request a quote: {SITE}/catering/#quote

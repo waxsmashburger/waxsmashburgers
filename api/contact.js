@@ -14,7 +14,7 @@ const RULES = globalThis.WAX_CATERING;
 
 const LIMITS = {
   name: 100, email: 200, phone: 40, topic: 100, message: 5000,
-  event: 100, date: 20, guests: 10, start: 5, end: 5, city: 80, notes: 3000,
+  event: 100, date: 20, guests: 10, start: 5, end: 5, city: 80, notes: 3000, heard: 60,
   page: 200, source: 200, campaign: 200,
 };
 
@@ -52,7 +52,7 @@ function buildEmail(d) {
   const footer = [['Page', d.page], ['Came from', [d.source, d.campaign].filter(Boolean).join(' / ')]];
 
   if (d.form === 'contact') {
-    const fields = rows([['Name', d.name], ['Email', d.email], ['Phone', d.phone], ['Topic', d.topic]]);
+    const fields = rows([['Name', d.name], ['Email', d.email], ['Phone', d.phone], ['Topic', d.topic], ['Heard about us', d.heard]]);
     return {
       subject: `[waxsmashburgers.com] ${oneLine(d.topic)} from ${oneLine(d.name)}`,
       replyTo: d.email,
@@ -66,9 +66,9 @@ function buildEmail(d) {
   const time = `${RULES.time(d.start)} to ${RULES.time(d.end)}${span && span.overnight ? ' (next day)' : ''}`;
   const under = RULES.underMinimum(d.guests, d.date, d.start, d.end);
   const fields = rows([
-    ...(under ? [['Minimum', `Under minimum: ${d.guests} guests during booth hours (minimum ${RULES.minGuests})`]] : []),
+    ...(under ? [['Minimum', `Under minimum: ${d.guests} guests ${RULES.duringBooth(d.date, d.start, d.end) ? 'during booth hours' : 'outside booth hours'} (minimum ${RULES.minFor(d.date, d.start, d.end)})`]] : []),
     ['Event', d.event], ['Date', date], ['Time', time], ['Guests', d.guests], ['City', d.city],
-    ['Name', d.name], ['Phone', d.phone], ['Email', d.email],
+    ['Name', d.name], ['Phone', d.phone], ['Email', d.email], ['Heard about us', d.heard],
   ]);
   return {
     subject: `[waxsmashburgers.com] Catering quote${under ? ' [Under minimum]' : ''}: ${oneLine(d.event)}, ${date}, ${d.guests} guests`,

@@ -5,6 +5,8 @@ function waxPhone(s){var d=String(s||'').replace(/\D/g,'').replace(/^1(?=\d{10}$
 (function(){
 function newId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
 function track(name){(window.dataLayer=window.dataLayer||[]).push({event:name})}
+/* GA4 event after a form is accepted: form type and how they heard about us. Never name, email, phone or message. */
+window.waxLead=function(type,heard){(window.dataLayer=window.dataLayer||[]).push({event:'form_success',form_type:type,lead_source:heard||'not given'})};
 /* First page of the visit decides where the lead came from. */
 var SRC=(function(){
   var q=new URLSearchParams(location.search),ref='';
@@ -27,7 +29,7 @@ function start(root){
     var next=['event','date','guests','start','end','city'].filter(function(n){return !form.elements[n].value})[0]||'name';
     box.scrollIntoView();form.elements[next].focus({preventScroll:true});
   });
-  var msgs={event:'Pick the kind of event.',date:'Pick a date from today on.',guests:'Enter a guest count of 1 or more.',start:'Pick a start time.',end:'Pick an end time that differs from the start.',city:'Enter the city.',name:'Enter your name.',phone:'Enter a 10-digit phone number.',email:'Enter an email like name@example.com.',notes:'Tell us a little about your event.'};
+  var msgs={event:'Pick the kind of event.',date:'Pick a date from today on.',guests:'Enter a guest count of 1 or more.',start:'Pick a start time.',end:'Pick an end time that differs from the start.',city:'Enter the city.',name:'Enter your name.',phone:'Enter a 10-digit phone number.',email:'Enter an email like name@example.com.',heard:'Tell us how you heard about us.',notes:'Tell us a little about your event.'};
   function bad(n){
     var f=form.elements[n],v=f.value.trim();
     if(n==='phone')return v.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'').length!==10;
@@ -41,10 +43,10 @@ function start(root){
   }
   Object.keys(msgs).forEach(function(n){form.elements[n].addEventListener('input',function(){if(this.getAttribute('aria-invalid')==='true')mark(n)})});
   var button=el(form,'button[type=submit]'),label=button.textContent,id=newId();
-  /* Under the guest count: a note when a small group overlaps booth hours. It does not block sending. */
+  /* Under the guest count: a note when the group is below the minimum for that time (100 during booth hours, 50 otherwise). It does not block sending. */
   var RULES=window.WAX_CATERING,note=el(form,'#f-guests-note');
   function under(){return !!RULES&&RULES.underMinimum(form.elements.guests.value,form.elements.date.value,form.elements.start.value,form.elements.end.value)}
-  function checkMin(){if(note)note.hidden=!under()}
+  function checkMin(){if(!note)return;var u=under();note.hidden=!u;if(u)note.textContent=RULES.duringBooth(form.elements.date.value,form.elements.start.value,form.elements.end.value)?'During booth hours, WAX Smash Burgers catering needs at least '+RULES.minGuests+' guests. On Sunday, Monday or before 5 PM, the minimum is '+RULES.minGuestsOther+' guests.':'WAX Smash Burgers catering needs at least '+RULES.minGuestsOther+' guests.'}
   ['guests','date','start','end'].forEach(function(n){form.elements[n].addEventListener('input',checkMin);form.elements[n].addEventListener('change',checkMin)});
   checkMin();
   function v(n){return form.elements[n].value.trim()}
@@ -69,7 +71,7 @@ function start(root){
     button.disabled=true;button.textContent='Sending...';
     fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:stop.signal}).then(function(r){return r.json()}).then(function(r){
       if(!r.ok)throw new Error(r.error||'not saved');
-      track('quote_saved');show(true,waxPhone(v('phone')),v('email'));
+      track('quote_saved');waxLead('catering',v('heard'));show(true,waxPhone(v('phone')),v('email'));
     }).catch(function(){track('quote_failed');show(false)}).then(function(){clearTimeout(timer);button.disabled=false;button.textContent=label});
   });
   el(done,'[data-edit]').addEventListener('click',function(){done.hidden=true;form.hidden=false;form.elements.event.focus()});
@@ -92,7 +94,7 @@ window.WaxContact=function(root){
   var box=(root||document).querySelector('[data-contact]');if(!box)return;
   var form=box.querySelector('form'),done=box.querySelector('.done'),button=form.querySelector('button[type=submit]'),label=button.textContent;
   var id=Date.now().toString(36)+Math.random().toString(36).slice(2,10);
-  var msgs={name:'Enter your name.',email:'Enter an email like name@example.com.',topic:'Pick a topic.',message:'Write a short message.'};
+  var msgs={name:'Enter your name.',email:'Enter an email like name@example.com.',topic:'Pick a topic.',heard:'Tell us how you heard about us.',message:'Write a short message.'};
   function track(n){(window.dataLayer=window.dataLayer||[]).push({event:n})}
   function v(n){return form.elements[n].value.trim()}
   function mark(n){
@@ -112,11 +114,11 @@ window.WaxContact=function(root){
     var url='/api/contact/';
     var src={};try{src=JSON.parse(sessionStorage.getItem('wax-src'))||{}}catch(x){}
     var data={form:'contact',id:id,page:location.pathname,source:src.source,campaign:src.campaign};
-    ['name','email','phone','topic','message','website'].forEach(function(n){data[n]=v(n)});
+    ['name','email','phone','topic','heard','message','website'].forEach(function(n){data[n]=v(n)});
     var stop=new AbortController(),timer=setTimeout(function(){stop.abort()},15000);
     button.disabled=true;button.textContent='Sending...';
     fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:stop.signal}).then(function(x){return x.json()}).then(function(x){
-      if(!x.ok)throw new Error(x.error||'not saved');track('contact_sent');show(true);
+      if(!x.ok)throw new Error(x.error||'not saved');track('contact_sent');window.waxLead&&waxLead('contact',v('heard'));show(true);
     }).catch(function(){track('contact_failed');show(false)}).then(function(){clearTimeout(timer);button.disabled=false;button.textContent=label});
   });
   done.querySelector('[data-edit]').addEventListener('click',function(){done.hidden=true;form.hidden=false;form.elements.name.focus()});
